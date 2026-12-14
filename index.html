@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Nes 🤎</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #e8f4fd;
+      --card: #ffffff;
+      --brown: #7b4f2e;
+      --brown-soft: #a0714f;
+      --text: #4a3a30;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--card);
+      max-width: 480px;
+      width: 100%;
+      border-radius: 26px;
+      padding: 44px 38px 40px;
+      box-shadow: 0 8px 36px rgba(123, 79, 46, 0.12);
+      animation: fadeUp 1.2s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .greeting {
+      font-family: 'Caveat', cursive;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 22px;
+    }
+
+    .message p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards;
+    }
+    .message p:nth-child(1) { animation-delay: 0.6s; }
+    .message p:nth-child(2) { animation-delay: 1.4s; }
+    .message p:nth-child(3) { animation-delay: 2.2s; }
+    .message p:nth-child(4) { animation-delay: 3.0s; }
+
+
+    .photos {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+      opacity: 0;
+      animation: fadeUp 1s ease 3.6s forwards;
+    }
+    .photos img {
+      width: 48%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 16px rgba(123, 79, 46, 0.18);
+    }
+    .photos img:first-child { transform: rotate(-2deg); }
+    .photos img:last-child  { transform: rotate(2deg); }
+
+
+    .ask {
+      text-align: center;
+      margin-top: 26px;
+      opacity: 0;
+      animation: fadeUp 1s ease 4.2s forwards;
+    }
+    .ask h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+    .btn-area {
+      position: relative;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn {
+      padding: 13px 30px;
+      border-radius: 50px;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-yes {
+      background: linear-gradient(135deg, #a0714f, #7b4f2e);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(123, 79, 46, 0.35);
+      transition: transform 0.15s;
+    }
+    .btn-yes:active { transform: scale(0.95); }
+    .btn-no {
+      position: absolute;
+      background: linear-gradient(135deg, #e3d3c4, #cdb59f);
+      color: var(--brown);
+      white-space: nowrap;
+    }
+    .thanks {
+      display: none;
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      color: var(--brown);
+      line-height: 1.5;
+      padding: 18px 0 4px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .sign {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      color: var(--brown-soft);
+      margin-top: 24px;
+      text-align: right;
+      opacity: 0;
+      animation: fadeUp 1s ease 5.2s forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1 class="greeting">Hey Nes,</h1>
+
+    <div class="message">
+      <p>I know you're hurt because it felt like I ditched you that night, and I'm genuinely sorry for that.</p>
+
+      <p>When I called you, I didn't mean to ditch you. I was trying to say that I didn't want you to drop your plans with your coworkers because of me. But I think I said it the wrong way.</p>
+
+      <p>I know you're already going through a lot, and I made it worse.</p>
+
+      <p>If you want to tell me what's on your mind, I'm here to listen.</p>
+    </div>
+
+    <div class="photos">
+      <img src="IMG_9088.jpeg" alt="">
+      <img src="IMG_8794.jpeg" alt="">
+    </div>
+
+    <div class="ask" id="ask">
+      <h2 id="askQ">Can we talk when you're ready?</h2>
+      <div class="btn-area" id="btnArea">
+        <button class="btn btn-yes" id="yesBtn">Yes 🤎</button>
+        <button class="btn btn-no" id="noBtn">no</button>
+      </div>
+      <p class="thanks" id="thanks">Thank you, Nes. 🤎<br>I'll be here whenever you're ready.</p>
+    </div>
+
+    <p class="sign">— Akram 🤎</p>
+  </div>
+
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn  = document.getElementById('noBtn');
+    const area   = document.getElementById('btnArea');
+    const taunts = ['no','not yet 🥺','wait…','are you sure? 🤎','hmm 👀','please? 🥹','okay okay…'];
+    let tries = 0;
+
+    function placeNo() {
+      noBtn.style.left = (yesBtn.offsetLeft + yesBtn.offsetWidth + 14) + 'px';
+      noBtn.style.top  = yesBtn.offsetTop + 'px';
+    }
+    window.addEventListener('load', placeNo);
+    window.addEventListener('resize', placeNo);
+
+    function runAway(e) {
+      if (e) e.preventDefault();
+      tries++;
+      noBtn.textContent = taunts[Math.min(tries, taunts.length - 1)];
+      const maxX = Math.max(area.clientWidth  - noBtn.offsetWidth,  0);
+      const maxY = Math.max(area.clientHeight - noBtn.offsetHeight, 0);
+      noBtn.style.left = Math.random() * maxX + 'px';
+      noBtn.style.top  = Math.random() * maxY + 'px';
+      yesBtn.style.transform = 'scale(' + (1 + Math.min(tries * 0.06, 0.5)) + ')';
+    }
+    noBtn.addEventListener('mouseenter', runAway);
+    noBtn.addEventListener('touchstart', runAway, { passive: false });
+    noBtn.addEventListener('click', runAway);
+
+    yesBtn.addEventListener('click', () => {
+      area.style.display = 'none';
+      document.getElementById('askQ').style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
